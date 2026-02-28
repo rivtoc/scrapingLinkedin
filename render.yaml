@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: linkedin-scraper
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter          # upgrade to standard if you need more RAM
+    healthCheckPath: /health
+    envVars:
+      - key: LINKEDIN_EMAIL
+        sync: false        # set manually in the Render dashboard
+      - key: LINKEDIN_PASSWORD
+        sync: false
+      - key: API_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: "*"         # replace with your Next.js domain in production
+      - key: COOKIES_PATH
+        value: /tmp/linkedin_cookies.json
